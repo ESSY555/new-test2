@@ -1,0 +1,45 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+/* Global button animation class */
+.btn-animate {
+    @apply cursor-pointer transition-all duration-200 ease-in-out;
+}
+
+.btn-animate:hover {
+    @apply transform scale-105 shadow-lg;
+}
+
+.btn-animate:active {
+    @apply transform scale-95;
+}
+/* Product card breathing animation */
+.product-card {
+    @apply transition-all duration-700 ease-in-out;
+}
+
+.product-card:hover {
+    @apply transform scale-[1.02] shadow-xl;
+    animation: breathe 3s ease-in-out infinite;
+}
+
+@keyframes breathe {
+
+    0%,
+    100% {
+        transform: scale(1.02);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+}
